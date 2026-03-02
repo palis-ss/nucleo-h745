@@ -18,11 +18,12 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "cmsis_os.h"
+#include "FreeRTOS.h"
+#include "cmsis_os2.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -65,18 +66,51 @@ const osThreadAttr_t defaultTask_attributes = {
     .priority = (osPriority_t)osPriorityNormal,
 };
 /* USER CODE BEGIN PV */
-
+osThreadId_t blinkTaskHandle;
+const osThreadAttr_t blinkTask_attributes = {
+    .name = "blinkTask",
+    .stack_size = 128 * 4,
+    .priority = (osPriority_t)osPriorityNormal,
+};
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void StartDefaultTask(void *argument);
 
 /* USER CODE BEGIN PFP */
-
+Led_TypeDef ActiveLED = LED_GREEN;
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+void blinkTask(void *argument)
+{
+  TickType_t delay = pdMS_TO_TICKS(200);
+  TickType_t lastticks = xTaskGetTickCount();
+  int cnt = 0;
+
+  for (;;)
+  {
+    for (int i = 0; i < 3; i++)
+    {
+      if (ActiveLED == i)
+      {
+        if (cnt == 0)
+          BSP_LED_On(i);
+        else
+          BSP_LED_Off(i);
+      }
+      else
+        BSP_LED_Off(i);
+    }
+
+    cnt++;
+    if (cnt == 2)
+      cnt = 0;
+
+    vTaskDelayUntil(&lastticks, delay);
+  }
+}
 
 /* USER CODE END 0 */
 
@@ -151,6 +185,7 @@ int main(void)
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
+  blinkTaskHandle = osThreadNew(blinkTask, NULL, &blinkTask_attributes);
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -218,33 +253,19 @@ int main(void)
 void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN 5 */
-  int cnt = 0;
+
   /* Infinite loop */
   for (;;)
   {
     if (BspButtonState == BUTTON_PRESSED)
     {
       BspButtonState = BUTTON_RELEASED;
-      switch (cnt)
-      {
-      case 0:
-        BSP_LED_On(LED_GREEN);
-        BSP_LED_Off(LED_RED);
-        break;
-      case 1:
-        BSP_LED_Off(LED_GREEN);
-        BSP_LED_On(LED_YELLOW);
-        break;
-      case 2:
-        BSP_LED_Off(LED_YELLOW);
-        BSP_LED_On(LED_RED);
-        break;
-      }
-      cnt++;
-      if (cnt == 3)
-        cnt = 0;
 
-      printf("Hello\r\n");
+      ActiveLED++;
+      if (ActiveLED == 3)
+        ActiveLED = 0;
+
+      printf("Hello Again\r\n");
     }
     osDelay(1);
   }

@@ -15,7 +15,7 @@
 **
 **  Target      : STMicroelectronics STM32
 **
-**  Distribution: The file is distributed �as is,� without any warranty
+**  Distribution: The file is distributed as is without any warranty
 **                of any kind.
 **
 *****************************************************************************
@@ -192,7 +192,7 @@ SECTIONS
 
   .bss (NOLOAD) : ALIGN(4)
   {
-    /* This is used by the startup in order to initialize the .bss secion */
+    /* This is used by the startup in order to initialize the .bss section */
     *(.bss)
     *(.bss*)
     *(COMMON)
