@@ -86,16 +86,14 @@ endif
 all:
 	cd CM4 && $(MAKE)
 	cd CM7 && $(MAKE)
-	
-
-
 		
 
 #######################################
 # clean up
 #######################################
 clean:
-	-rm -fR $(EXEC)
+	cd CM4 && $(MAKE) clean
+	cd CM7 && $(MAKE) clean
   
 #######################################
 # dependencies

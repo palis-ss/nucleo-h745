@@ -13,7 +13,7 @@
 ######################################
 # target
 ######################################
-TARGET = nucleo-h745_CM4
+TARGET = nucleo-h745_CM7
 
 
 ######################################
@@ -36,52 +36,52 @@ BUILD_DIR = build
 ######################################
 # C sources
 C_SOURCES =  \
-../../CM4/Core/Src/main.c \
-../../CM4/Core/Src/freertos.c \
-../../CM4/Core/Src/stm32h7xx_it.c \
-../../CM4/Core/Src/stm32h7xx_hal_msp.c \
-../../CM4/Core/Src/stm32h7xx_hal_timebase_tim.c \
-../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_usart.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_usart_ex.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c \
-../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c \
-../../Common/Src/system_stm32h7xx_dualcore_boot_cm4_cm7.c \
-../../Middlewares/Third_Party/FreeRTOS/Source/portable/Common/mpu_wrappers_v2.c \
-../../Middlewares/Third_Party/FreeRTOS/Source/croutine.c \
-../../Middlewares/Third_Party/FreeRTOS/Source/event_groups.c \
-../../Middlewares/Third_Party/FreeRTOS/Source/list.c \
-../../Middlewares/Third_Party/FreeRTOS/Source/queue.c \
-../../Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c \
-../../Middlewares/Third_Party/FreeRTOS/Source/tasks.c \
-../../Middlewares/Third_Party/FreeRTOS/Source/timers.c \
-../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c \
-../../Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c \
-../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c \
-../../CM4/Core/Src/sysmem.c \
-../../CM4/Core/Src/syscalls.c  
+../CM7/Core/Src/main.c \
+../CM7/Core/Src/freertos.c \
+../CM7/Core/Src/stm32h7xx_it.c \
+../CM7/Core/Src/stm32h7xx_hal_msp.c \
+../CM7/Core/Src/stm32h7xx_hal_timebase_tim.c \
+../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_usart.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_usart_ex.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c \
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c \
+../Common/Src/system_stm32h7xx_dualcore_boot_cm4_cm7.c \
+../Middlewares/Third_Party/FreeRTOS/Source/portable/Common/mpu_wrappers_v2.c \
+../Middlewares/Third_Party/FreeRTOS/Source/croutine.c \
+../Middlewares/Third_Party/FreeRTOS/Source/event_groups.c \
+../Middlewares/Third_Party/FreeRTOS/Source/list.c \
+../Middlewares/Third_Party/FreeRTOS/Source/queue.c \
+../Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c \
+../Middlewares/Third_Party/FreeRTOS/Source/tasks.c \
+../Middlewares/Third_Party/FreeRTOS/Source/timers.c \
+../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c \
+../Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c \
+../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c \
+../CM7/Core/Src/sysmem.c \
+../CM7/Core/Src/syscalls.c  
 
 # ASM sources
 ASM_SOURCES =  \
-startup_stm32h745xx_CM4.s
+startup_stm32h745xx_CM7.s
 
 # ASMM sources
 ASMM_SOURCES = 
@@ -115,7 +115,7 @@ BIN = $(CP) -O binary -S
 CPU = -mcpu=cortex-m7
 
 # fpu
-FPU = -mfpu=fpv4-sp-d16
+FPU = -mfpu=fpv5-d16
 
 # float-abi
 FLOAT-ABI = -mfloat-abi=hard
@@ -129,7 +129,7 @@ AS_DEFS =
 
 # C defines
 C_DEFS =  \
--DCORE_CM4 \
+-DCORE_CM7 \
 -DUSE_HAL_DRIVER \
 -DSTM32H745xx \
 -DUSE_PWR_DIRECT_SMPS_SUPPLY \
@@ -138,29 +138,29 @@ C_DEFS =  \
 
 # AS includes
 AS_INCLUDES =  \
--I../../CM4/Core/Inc \
--I../../Drivers/STM32H7xx_HAL_Driver/Inc \
--I../../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy \
--I../../Middlewares/Third_Party/FreeRTOS/Source/include \
--I../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 \
--I../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F \
--I../../Drivers/CMSIS/RTOS2/Include \
--I../../Drivers/BSP/STM32H7xx_Nucleo \
--I../../Drivers/CMSIS/Device/ST/STM32H7xx/Include \
--I../../Drivers/CMSIS/Include
+-I../CM7/Core/Inc \
+-I../Drivers/STM32H7xx_HAL_Driver/Inc \
+-I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy \
+-I../Middlewares/Third_Party/FreeRTOS/Source/include \
+-I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 \
+-I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F \
+-I../Drivers/CMSIS/RTOS2/Include \
+-I../Drivers/BSP/STM32H7xx_Nucleo \
+-I../Drivers/CMSIS/Device/ST/STM32H7xx/Include \
+-I../Drivers/CMSIS/Include
 
 # C includes
 C_INCLUDES =  \
--I../../CM4/Core/Inc \
--I../../Drivers/STM32H7xx_HAL_Driver/Inc \
--I../../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy \
--I../../Middlewares/Third_Party/FreeRTOS/Source/include \
--I../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 \
--I../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F \
--I../../Drivers/CMSIS/RTOS2/Include \
--I../../Drivers/BSP/STM32H7xx_Nucleo \
--I../../Drivers/CMSIS/Device/ST/STM32H7xx/Include \
--I../../Drivers/CMSIS/Include
+-I../CM7/Core/Inc \
+-I../Drivers/STM32H7xx_HAL_Driver/Inc \
+-I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy \
+-I../Middlewares/Third_Party/FreeRTOS/Source/include \
+-I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 \
+-I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F \
+-I../Drivers/CMSIS/RTOS2/Include \
+-I../Drivers/BSP/STM32H7xx_Nucleo \
+-I../Drivers/CMSIS/Device/ST/STM32H7xx/Include \
+-I../Drivers/CMSIS/Include
 
 
 # compile gcc flags
@@ -181,7 +181,7 @@ CFLAGS += -MMD -MP -MF"$(@:%.o=%.d)"
 # LDFLAGS
 #######################################
 # link script
-LDSCRIPT = stm32h745xx_flash_CM4.ld
+LDSCRIPT = stm32h745xx_flash_CM7.ld
 
 # libraries
 LIBS = -lc -lm -lnosys 
